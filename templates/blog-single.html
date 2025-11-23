@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <section class="hero-wrap hero-wrap-2">
+        <div class="container">
+            <div class="row no-gutters slider-text align-items-center justify-content-center">
+                <div class="col-md-9 text-center ftco-animate pt-5">
+                    <h1 class="mb-3 bread">Our Blog</h1>
+                    <p class="breadcrumbs"><span class="mr-2"><a href="/">Home <i
+                            class="fa fa-chevron-right"></i></a></span> <span class="mr-2"><a href="/article/">Blog <i
+                            class="fa fa-chevron-right"></i></a></span> <span>Blog Details<i
+                            class="fa fa-chevron-right"></i></span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="ftco-section">
+        <div class="container-fluid px-md-4">
+            <div class="row no-gutters">
+                <div class="col-md-12 blog-wrap">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col-md-6 img img-blog js-fullheight"
+                             style="background-image: url({{ blog.image.url }});">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="text p-md-5 py-5 px-4 ftco-animate">
+                                <p class="meta">
+                                    <a href="#"><span class="fa fa-calendar mr-2"></span>{{ blog.create_date }}</a>
+                                    <a href="#"><span class="fa fa-user mr-2"></span>Admin</a>
+                                    <a href="#" class="meta-chat"><span class="fa fa-comment mr-2"></span> 3</a>
+                                </p>
+                                <h2 class="mb-4"><a href="blog-single.html">{{ blog.title }}</a></h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center pt-4 py-md-5">
+                        <div class="col-md-7">
+                            <div class="py-4">
+                                <p>{{ blog.description }}</p>
+                            </div>
+                            <div class="py-4">
+                                <h3>How It Works</h3>
+                                <p>{{ blog.hom_i_work }}</p>
+                            </div>
+                            <div class="tag-widget post-tag-container mb-5 mt-5">
+                                <div class="tagcloud">
+                                    <a href="#" class="tag-cloud-link">Life</a>
+                                    <a href="#" class="tag-cloud-link">Sport</a>
+                                    <a href="#" class="tag-cloud-link">Tech</a>
+                                    <a href="#" class="tag-cloud-link">Work</a>
+                                </div>
+                            </div>
+                            <div class="comment-post py-5">
+                                <h3 class="mb-5">{{ blog.comments.all.count }} Comments</h3>
+                                <ul class="comment-list">
+                                    {% for i in blog.comments.all %}
+                                        <li class="comment">
+                                            <div class="comment-body">
+                                                <h3>{{ i.full_name }}</h3>
+                                                <div class="meta">{{ i.create_date }}</div>
+                                                <p>{{ i.comment }}</p>
+                                                <p><a href="#" class="reply">Reply</a></p>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+
+                            <div class="comment-form-wrap pt-5">
+                                <h3 class="mb-5">Leave a comment</h3>
+                                <form method="post" class="p-5 comment-form">
+                                    {% csrf_token %}
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_full_name">Name *</label>
+                                                <input type="text" class="form-control" id="id_full_name"
+                                                       name="full_name" placeholder="Your Name" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="id_email">Email *</label>
+                                                <input type="email" class="form-control" id="id_email" name="email"
+                                                       placeholder="Your Email" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="id_comment">Message</label>
+                                                <textarea class="form-control" id="id_comment" name="comment" rows="5"
+                                                          placeholder="Your Message" required></textarea>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <input type="submit" value="Post Comment"
+                                                       class="btn py-3 px-4 btn-primary">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
